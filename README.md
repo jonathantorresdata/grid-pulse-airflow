@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/jonathantorresdata/grid-pulse-airflow/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathantorresdata/grid-pulse-airflow/actions/workflows/ci.yml)
 
-Production-style orchestration for [Spain Grid Pulse](https://github.com/jonathantorresdata/spain-grid-pulse) with **Apache Airflow 3**: parallel extraction with one task per source, data-aware scheduling between DAGs, a dbt quality gate before anything is published, retries with backoff, timeouts and failure alerts. Runs locally with Docker Compose; the DAGs are tested in CI.
+Production-style orchestration for [Spain Grid Pulse](https://github.com/jonathantorresdata/spain-grid-pulse) with **Apache Airflow 3**: parallel extraction with one task per source, data-aware scheduling between DAGs, a dbt quality gate before anything is published, retries with backoff, timeouts and failure alerts. Tested end to end with Airflow running locally, a Docker Compose setup is included, and the DAGs are tested in CI.
 
 ![Extract DAG run](docs/img/extract_run.png)
 
@@ -42,7 +42,7 @@ The first end-to-end run failed: `dbt build` ran out of memory. Airflow retried,
 
 ## Run it locally
 
-Requirements: Docker with Compose, and the pipeline repository cloned next to this one.
+Requirements: the pipeline repository cloned next to this one. With Docker Compose (setup included):
 
 ```bash
 git clone https://github.com/jonathantorresdata/spain-grid-pulse.git
@@ -53,7 +53,7 @@ docker compose up --build
 
 Open http://localhost:8080 (user `airflow`, password `airflow`), switch on both DAGs and trigger `grid_pulse_extract`. The transform DAG starts by itself when extraction finishes.
 
-Without Docker (Python 3.12):
+Without Docker, Python 3.12 (the way the runs in this README were made):
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
